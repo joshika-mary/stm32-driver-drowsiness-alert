@@ -1,30 +1,4 @@
-# Smart Driver Drowsiness Alert System (STM32)
-
-Course project for **B23ECP501 – Microprocessors and Microcontrollers**,
-Dept. of Electronics and Communication Engineering,
-KIT – Kalaignarkarunanidhi Institute of Technology, Coimbatore (Anna University, Chennai).
-Supervisor: Mr. C Ramesh · Academic year 2026–27.
-
-An STM32 reads an IR eye-blink sensor, times how long the "eye closed" signal persists,
-and turns on an LED and buzzer when it exceeds a configurable threshold.
-
-> **Educational prototype only.** Not a certified automotive safety device and must not be
-> relied on while driving. If you feel sleepy, stop in a safe place and rest.
-
-## Status
-Reference design and firmware. Board, sensor and pin choices below are a **proposed configuration**
-and have **not been verified on hardware**. Test results are pending in
-[docs/test-results.md](docs/test-results.md). Confirm each value against your own build before relying on it.
-
-## Team
-| Name | Roll No. |
-|---|---|
-| Jeeva S | 711524BEC041 |
-| Joshika Mary R | 711524BEC043 |
-| Mahadevan R | 711524BEC054 |
-| Rajalakshmi S | 711524BEC080 |
-
-## How it works
+ ## How it works
 ```
 IR eye-blink sensor -> STM32 GPIO input -> debounce + timer logic -> LED + buzzer
 ```
@@ -43,7 +17,7 @@ The threshold is a prototype parameter, not a medical or automotive standard.
 - LED + current-limiting resistor (220 Ω–1 kΩ)
 - Breadboard, jumper wires, USB cable, cardboard/foam-board base
 
-See [docs/wiring.md](docs/wiring.md). **Many STM32 GPIOs are not 5 V tolerant** – check your board.
+See [wiring.md). **Many STM32 GPIOs are not 5 V tolerant** – check your board.
 
 ## Software
 STM32CubeIDE (HAL). Firmware lives in [`firmware/`](firmware/).
@@ -58,7 +32,7 @@ STM32CubeIDE (HAL). Firmware lives in [`firmware/`](firmware/).
 5. Set `SENSOR_CLOSED_LEVEL` in `drowsiness_alert.h` from your bench test, then build and flash.
 
 ## Testing
-Record real observations in [docs/test-results.md](docs/test-results.md). Do not submit expected
+Record real observations in [test-results.md). Do not submit expected
 results as observed ones.
 
 ## Limitations
@@ -74,10 +48,8 @@ Use the exact edition/figures you cite in your final report:
 - MoRTH, Government of India, *Road Accidents in India* (annual).
 - WHO, *Road traffic injuries* fact sheet.
 
-Total crash deaths are not drowsiness deaths; do not present them as such.
-
 ## Report
-Full report: `docs/smart_driver_drowsiness_project_report.pdf`
+Full report: `dsmart_driver_drowsiness_project_report.pdf`
 
 ## License
 MIT – see [LICENSE](LICENSE).
